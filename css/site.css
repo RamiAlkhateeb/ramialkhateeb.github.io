@@ -1,27 +1,26 @@
-/* Shared base for every page: tokens, header, footer, buttons. The home page's card styles live in card.css. */
+/* Shared base for every page: tokens, header, footer, buttons, panels. Home-page sections live in home.css. */
 :root {
-    --bg: #10232B;
-    --surface: #18262D;
-    --soft: #213640;
-    --line: #2C4C58;
-    --text: #E8EEF0;
-    --muted: #A9BCC3;
-    --cream: #F5EEE2;
-    --ink: #18262D;
-    --brass: #C9953F;
-    --brass-text: #8A5A1C;
-    --brass-soft: #F2DDB4;
-    --muted-cream: #5A6970;
-    --accent: #C9953F;
-    --sea-icon: #C9953F;
-    --sea-eyebrow: #F2DDB4;
-    --sea-ink: #18262D;
-    --radius: 14px;
-    --radius-lg: 22px;
-    --shadow: 0 24px 60px rgba(3, 15, 24, .35);
-    --font: Inter, system-ui, sans-serif;
-    --display: 'Space Grotesk', Inter, system-ui, sans-serif;
-    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --bg: #06090D;
+    --surface: #0B1117;
+    --soft: #0F171E;
+    --line: #1B2631;
+    --line-strong: #263441;
+    --text: #E8EEF3;
+    --heading: #F4F7FA;
+    --body: #C9D4DC;
+    --body-2: #B6C4CF;
+    --muted: #8D9DAB;
+    --muted-2: #9AAAB7;
+    --accent: #5EEAD4;
+    --accent-hi: #99F6E4;
+    --accent-ink: #04110F;
+    --radius: 10px;
+    --radius-lg: 16px;
+    --shadow: 0 24px 48px -20px rgba(0, 0, 0, .8);
+    --font: Geist, Inter, system-ui, sans-serif;
+    --display: Geist, Inter, system-ui, sans-serif;
+    --mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+    --serif: 'Instrument Serif', Georgia, serif;
     --border-color: var(--line);
     --card-bg: var(--surface);
     --text-muted: var(--muted)
@@ -40,16 +39,25 @@ html[dir=rtl] {
 html {
     overflow-x: clip;
     scroll-behavior: smooth;
+    scroll-padding-top: 84px;
     background: var(--bg)
 }
 
 body {
     margin: 0;
     min-height: 100vh;
-    background: var(--bg);
+    padding-bottom: 16px;
+    background-color: var(--bg);
+    background-image: linear-gradient(rgba(148, 163, 184, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, .05) 1px, transparent 1px);
+    background-size: 56px 56px;
     color: var(--text);
     font-family: var(--font);
     line-height: 1.6
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--accent-ink)
 }
 
 a {
@@ -61,7 +69,8 @@ h1,
 h2,
 h3,
 .footer-brand {
-    font-family: var(--display)
+    font-family: var(--display);
+    color: var(--heading)
 }
 
 .container {
@@ -69,13 +78,59 @@ h3,
     margin: auto
 }
 
+/* Small helpers shared by every page */
+.mono {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase
+}
+
+.it {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -.01em
+}
+
+.hand {
+    font-family: Caveat, cursive;
+    font-weight: 600;
+    letter-spacing: 0
+}
+
+.accent {
+    color: var(--accent)
+}
+
+html[dir=rtl] .mono {
+    letter-spacing: 0;
+    text-transform: none
+}
+
+html[dir=rtl] .it {
+    font-family: 'Reem Kufi', var(--font);
+    font-style: normal;
+    font-weight: 700
+}
+
+html[dir=rtl] .hand {
+    font-family: 'Aref Ruqaa', var(--font);
+    font-weight: 700
+}
+
+html[dir=rtl] .flip-rtl {
+    display: inline-block;
+    transform: scaleX(-1)
+}
+
 .eyebrow {
     font-family: var(--mono);
     font-size: .75rem;
     font-weight: 500;
-    letter-spacing: .14em;
+    letter-spacing: .1em;
     text-transform: uppercase;
-    color: var(--brass-soft);
+    color: var(--accent);
     margin: 0 0 14px
 }
 
@@ -107,9 +162,9 @@ html[dir=rtl] .pricing-price {
     top: -80px;
     z-index: 100;
     padding: 12px 18px;
-    border-radius: 999px;
-    background: var(--cream);
-    color: var(--ink);
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--accent-ink);
     font-weight: 600
 }
 
@@ -118,7 +173,7 @@ html[dir=rtl] .pricing-price {
 }
 
 :focus-visible {
-    outline: 3px solid var(--brass-soft);
+    outline: 2px solid var(--accent);
     outline-offset: 3px
 }
 
@@ -126,75 +181,139 @@ main:focus {
     outline: none
 }
 
-/* Header */
-.site-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    width: min(1328px, calc(100% - 32px));
-    min-height: 64px;
-    margin: 0 auto;
-    padding-block: 12px
+/* A rounded dark panel with "+" marks in two corners: every home section and the subpage footer */
+.panel {
+    position: relative;
+    max-width: 1240px;
+    margin: 14px auto;
+    padding: 56px 48px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--line)
 }
 
-.brand {
+.panel::before,
+.panel::after {
+    content: '+';
+    position: absolute;
+    font: 14px/1 'Geist Mono', monospace;
+    color: #33424F;
+    pointer-events: none
+}
+
+.panel::before {
+    top: 12px;
+    inset-inline-start: 14px
+}
+
+.panel::after {
+    bottom: 12px;
+    inset-inline-end: 14px
+}
+
+/* Header: a floating, blurred bar that sticks to the top, with a scroll-progress line */
+app-header {
+    display: contents
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 10px 10px 0
+}
+
+.site-nav {
+    position: relative;
+    overflow: hidden;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-block: 6px;
+    padding-inline: 8px 6px;
     display: flex;
     align-items: center;
-    gap: 12px;
-    min-width: 0
+    gap: 10px;
+    border-radius: 12px;
+    background: rgba(11, 17, 23, .8);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--line)
+}
+
+.nav-progress {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left
+}
+
+html[dir=rtl] .nav-progress {
+    transform-origin: right
 }
 
 .brand-mark {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
     flex: none;
-    border-radius: 10px;
-    background: var(--brass);
-    color: var(--bg);
-    font: 700 16px/1 var(--display)
-}
-
-.brand-url {
-    font: 500 12px/1 var(--mono);
-    letter-spacing: .12em;
-    color: var(--muted)
-}
-
-html[dir=rtl] .brand-url {
-    letter-spacing: 0
-}
-
-.header-actions {
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
-    gap: 12px
+    justify-content: center;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font: 700 14px/1 Geist, sans-serif;
+    clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%)
+}
+
+.nav-links {
+    display: flex;
+    gap: 2px
+}
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color .2s
+}
+
+.nav-links a:hover {
+    color: var(--text)
+}
+
+.nav-spacer {
+    flex: 1
 }
 
 .lang-switch {
     display: flex;
-    padding: 4px;
+    padding: 2px;
     border: 1px solid var(--line);
-    border-radius: 999px
+    border-radius: 9px;
+    background: var(--surface)
 }
 
 .lang-switch button {
     min-width: 44px;
     height: 44px;
-    padding: 0 12px;
+    padding: 0 10px;
     border: 0;
-    border-radius: 999px;
+    border-radius: 7px;
     background: transparent;
-    color: var(--text);
-    font: 600 13px/1 Inter, 'IBM Plex Sans Arabic', sans-serif;
+    color: var(--muted);
+    font: 500 13px/1 Geist, 'IBM Plex Sans Arabic', sans-serif;
     cursor: pointer
 }
 
 .lang-switch button[aria-pressed=true] {
-    background: var(--text);
-    color: var(--bg)
+    background: var(--line);
+    color: var(--text)
 }
 
 /* Buttons */
@@ -204,35 +323,42 @@ html[dir=rtl] .brand-url {
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    padding: 0 20px;
-    border: 1px solid var(--brass);
+    padding: 0 18px;
+    border: 1px solid var(--accent);
     border-radius: var(--radius);
-    background: var(--brass);
-    color: var(--ink);
+    background: var(--accent);
+    color: var(--accent-ink);
     font: 600 15px/1.2 var(--font);
+    white-space: nowrap;
     cursor: pointer;
-    transition: background-color .2s ease, border-color .2s ease, color .2s ease
+    transition: transform .2s, box-shadow .2s, background-color .2s, border-color .2s, color .2s
 }
 
 .btn:hover {
-    background: var(--brass-soft);
-    border-color: var(--brass-soft)
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 4px rgba(94, 234, 212, .16), 0 0 28px rgba(94, 234, 212, .25)
 }
 
-.btn-brass {
-    border-radius: 999px
+.btn-lg {
+    min-height: 50px;
+    padding: 0 22px
+}
+
+.btn-light {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg)
 }
 
 .btn-outline {
     background: transparent;
-    border-color: var(--line);
+    border-color: var(--line-strong);
     color: var(--text)
 }
 
 .btn-outline:hover {
-    border-color: var(--brass);
-    background: rgba(201, 149, 63, .1);
-    color: var(--brass-soft)
+    border-color: var(--accent);
+    color: var(--text)
 }
 
 .btn-disabled,
@@ -240,7 +366,9 @@ html[dir=rtl] .brand-url {
     background: var(--soft);
     border-color: var(--line);
     color: var(--muted);
-    cursor: not-allowed
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none
 }
 
 .btn-sm {
@@ -256,53 +384,128 @@ html[dir=rtl] .brand-url {
 }
 
 .header-cta {
-    padding: 0 20px;
-    font-size: 14px
+    flex: none;
+    font-size: 14px;
+    padding: 0 16px
 }
 
 /* Footer (secondary pages) */
 .site-footer {
     margin-top: 64px;
-    padding: 40px 0 48px;
-    border-top: 1px solid var(--line);
-    text-align: center;
+    padding: 36px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
     color: var(--muted);
     font-size: .9rem
 }
 
-.site-footer p {
-    margin: 0 0 12px
-}
-
 .footer-brand {
-    font-size: 1.1rem;
+    margin: 0;
+    font-size: 1.5rem;
     font-weight: 700;
-    color: var(--text)
+    letter-spacing: -.03em
 }
 
 .footer-links {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px 22px;
-    margin-bottom: 14px
+    gap: 6px 22px
 }
 
 .footer-links a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px
+    min-height: 44px;
+    color: var(--body)
 }
 
 .footer-links a:hover,
-.site-footer small a:hover {
-    color: var(--brass-soft)
+.footer-base a:hover {
+    color: var(--accent)
 }
 
-@media(max-width:720px) {
-    .brand-url,
-    .header-cta {
+.footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    color: var(--muted)
+}
+
+.footer-base a {
+    display: inline-block;
+    padding-block: 12px;
+    color: var(--body-2)
+}
+
+/* Scroll-driven extras: progress bar and reveal. Without support everything is simply visible. */
+@keyframes up {
+    from {
+        opacity: 0;
+        transform: translateY(24px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes grow {
+    from {
+        transform: scaleX(0)
+    }
+
+    to {
+        transform: scaleX(1)
+    }
+}
+
+@supports (animation-timeline: scroll()) {
+    .nav-progress {
+        animation: grow linear both;
+        animation-timeline: scroll(root)
+    }
+
+    .rv {
+        animation: up linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 25%
+    }
+}
+
+@media(max-width:760px) {
+    .nav-links {
         display: none
+    }
+
+    .panel {
+        margin: 10px;
+        padding: 36px 18px;
+        border-radius: 14px
+    }
+
+    .site-footer {
+        padding: 28px 18px
+    }
+}
+
+@media(max-width:380px) {
+    .site-nav {
+        gap: 6px
+    }
+
+    .header-cta {
+        padding: 0 10px;
+        font-size: 13px
+    }
+
+    .lang-switch button {
+        min-width: 36px;
+        padding: 0 7px
     }
 }
 
@@ -311,9 +514,11 @@ html[dir=rtl] .brand-url {
         scroll-behavior: auto
     }
 
-    * {
-        animation-duration: .001s !important;
-        transition-duration: .001s !important
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important
     }
 }
 
@@ -327,7 +532,9 @@ html[dir=rtl] .brand-url {
 }
 
 .section-heading {
-    margin-bottom: 34px
+    margin-bottom: 34px;
+    overflow-wrap: break-word;
+    hyphens: auto
 }
 
 .section-heading h2 {
@@ -353,7 +560,7 @@ html[dir=rtl] .brand-url {
 
 .guides-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 24px
 }
 
@@ -409,7 +616,7 @@ html[dir=rtl] .brand-url {
 }
 
 html[dir=rtl] .project-chips li {
-    font-family: Cairo, sans-serif
+    font-family: var(--font)
 }
 
 .project-actions {
@@ -543,15 +750,15 @@ body.product-page #product-body:empty {
 }
 
 body.product-page .btn:not(.btn-outline):not(.btn-disabled) {
-    background: var(--sea-icon);
-    border-color: var(--sea-icon);
-    color: var(--sea-ink);
-    box-shadow: 0 10px 28px color-mix(in srgb, var(--sea-icon) 32%, transparent)
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 32%, transparent)
 }
 
 body.product-page .btn:not(.btn-outline):not(.btn-disabled):hover {
-    background: var(--sea-eyebrow);
-    border-color: var(--sea-eyebrow)
+    background: var(--accent);
+    border-color: var(--accent)
 }
 
 body.product-page .btn-outline {
@@ -560,8 +767,8 @@ body.product-page .btn-outline {
 }
 
 body.product-page .btn-outline:hover {
-    border-color: var(--sea-icon);
-    color: var(--sea-icon);
+    border-color: var(--accent);
+    color: var(--accent);
     background: rgba(255, 255, 255, .06)
 }
 
@@ -587,7 +794,7 @@ body.product-page .btn-outline:hover {
     font: 500 .78rem/1.2 var(--mono);
     letter-spacing: .18em;
     text-transform: uppercase;
-    color: var(--sea-eyebrow)
+    color: var(--accent)
 }
 
 .product-hero-copy h1 {
@@ -651,7 +858,7 @@ body.product-page .btn-outline:hover {
 }
 
 .product-block > .eyebrow {
-    color: var(--sea-eyebrow)
+    color: var(--accent)
 }
 
 .ai-section h2 {
@@ -663,7 +870,7 @@ body.product-page .btn-outline:hover {
 }
 
 .ai-section .eyebrow i {
-    color: var(--sea-icon)
+    color: var(--accent)
 }
 
 .ai-cards {
@@ -718,17 +925,17 @@ body.product-page .btn-outline:hover {
 }
 
 .ai-lang-btn[aria-pressed=true] {
-    background: var(--sea-icon);
-    border-color: var(--sea-icon);
-    color: var(--sea-ink)
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink)
 }
 
 .ai-prompt {
     margin: 0;
     padding: 16px 18px;
     border-radius: 18px;
-    background: var(--sea-icon);
-    color: var(--sea-ink);
+    background: var(--accent);
+    color: var(--accent-ink);
     font-size: 1rem;
     line-height: 1.55;
     text-shadow: none
@@ -764,7 +971,7 @@ body.product-page .btn-outline:hover {
 }
 
 .case-cell {
-    border-top: 2px solid var(--sea-icon)
+    border-top: 2px solid var(--accent)
 }
 
 .case-cell h3 {
@@ -772,11 +979,11 @@ body.product-page .btn-outline:hover {
     font: 500 .74rem/1.2 var(--mono);
     letter-spacing: .16em;
     text-transform: uppercase;
-    color: var(--sea-icon)
+    color: var(--accent)
 }
 
 html[dir=rtl] .case-cell h3 {
-    font-family: Cairo, sans-serif;
+    font-family: var(--font);
     letter-spacing: 0
 }
 
@@ -809,7 +1016,7 @@ html[dir=rtl] .case-cell h3 {
     font: 500 .74rem/1.6 var(--mono);
     letter-spacing: .14em;
     text-transform: uppercase;
-    color: var(--sea-icon)
+    color: var(--accent)
 }
 
 html[dir=rtl] .journey-label,
@@ -891,7 +1098,7 @@ html[dir=rtl] .ai-lang-btn {
 }
 
 .saas-card h3 {
-    color: var(--cream)
+    color: var(--heading)
 }
 
 .saas-card p,
@@ -901,7 +1108,7 @@ html[dir=rtl] .ai-lang-btn {
 
 .saas-card a,
 main > p a {
-    color: var(--brass-soft);
+    color: var(--accent);
     text-decoration: underline
 }
 
@@ -912,4 +1119,34 @@ main > p a {
 
 html[dir=rtl] .back-link .ico {
     transform: scaleX(-1)
+}
+
+/* 404 page */
+.nf {
+    max-width: 640px;
+    margin: 48px auto 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px
+}
+
+.nf h1 {
+    margin: 0;
+    font: 700 clamp(30px, 6vw, 48px)/1.05 var(--display);
+    letter-spacing: -.04em
+}
+
+.nf p {
+    margin: 0;
+    color: var(--muted-2);
+    font-size: 17px;
+    line-height: 1.6
+}
+
+.nf-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px
 }
