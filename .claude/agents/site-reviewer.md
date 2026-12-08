@@ -11,7 +11,7 @@ Read `.claude/review.md` in this repo and apply every checklist item to the chan
 1. Open `js/site.js` and confirm every `TEXT` key present in `TEXT.en` also exists in `TEXT.ar` (and vice versa) — flag any mismatch by exact key name.
 2. Search the changed HTML for `data-i18n="..."` bindings whose corresponding `TEXT` value (in either language) contains an HTML tag (e.g. `<br>`) — that must be `data-i18n-html` instead.
 3. Scan changed/added CSS for physical direction properties (`left:`, `right:`, `padding-left`, `padding-right`, `margin-left`, `margin-right`, `border-left`, `border-right`, `text-align:left`, `text-align:right`) — these break RTL and should be logical properties instead, unless there's a clear reason (e.g. a fixed device-frame graphic) that the review should call out rather than silently allow.
-4. Check that every `href="#…"` / `index.html#…` link on the site points at a section id that exists on `index.html` (or is mapped in `ALIAS` in `js/home.js`), and that internal links never target the `about.html`/`products.html`/`nxt7.html` redirect stubs.
+4. Check that every `href="#…"` / `index.html#…` link on the site points at a section id that exists on `index.html` (or is mapped in `ALIAS` in `js/home.js`), and that internal links never target removed pages (`about.html`, `products.html`, `nxt7.html`, `guides.html`, `reader.html`).
 5. If a page, function, or CSS class was removed/renamed, grep the whole repo to confirm no other file still references the old name.
 6. Spot-check that new/edited code matches the surrounding file's existing density (not reformatted into a more verbose style).
 

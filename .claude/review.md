@@ -7,7 +7,7 @@ Project-specific things a generic reviewer would miss. Apply this in addition to
 - [ ] Data-driven parts (dock, app sections, jobs, guides) are rendered by `js/home.js` from `window.RAMI_PROJECTS` / `RAMI_EXPERIENCE` / `RAMI_GUIDES`; don't hard-code them in HTML.
 - [ ] No horizontal overflow (`scrollWidth <= innerWidth`) in en, de and ar at 320px, 390×844, 768px, 1024px, 1240px and 1440×900. Long German words need `overflow-wrap`/`hyphens`; the hero pills are absolutely placed by `--x/--y` at ≥1240px, so longer pill text can push them past the edge.
 - [ ] Text never below 11px, touch targets ≥ 44px where space allows, contrast ≥ 4.5:1 (muted text is `--muted`/`--muted-2` on `--bg`/`--surface`; text on mint uses `--accent-ink`).
-- [ ] Internal links point at `index.html#apps` / `#about` etc., never at `about.html`/`products.html`/`nxt7.html` (redirect stubs). `product.html` stays a real page (`?slug=`).
+- [ ] Internal links point at `index.html#apps` / `#about` etc., never at removed pages (`about.html`, `products.html`, `nxt7.html`, `guides.html`, `reader.html`; the 404 page forwards those). `product.html` stays a real page (`?slug=`).
 - [ ] Anything called from `applyLanguage()` is idempotent (it runs on every language switch); `window.renderHome()` rebuilds its containers with `innerHTML`.
 - [ ] New motion keeps content visible without scroll-timeline support (put it inside the `@supports (animation-timeline: …)` block) and is switched off under `prefers-reduced-motion`.
 
@@ -23,7 +23,7 @@ Project-specific things a generic reviewer would miss. Apply this in addition to
 
 ## Style consistency
 - [ ] New/edited CSS and JS match the existing dense, minified-by-hand style (one rule per line in CSS, compact function bodies in JS) — don't reformat or expand surrounding code as a side effect of an unrelated change.
-- [ ] Colors come from the `:root` tokens in `css/site.css` (`--bg`, `--surface`, `--soft`, `--line`, `--line-strong`, `--text`, `--heading`, `--body`, `--muted`, `--muted-2`, `--accent`, `--accent-hi`, `--accent-ink`); per-item colour is an inline `--ink` mixed with `color-mix()`.
+- [ ] Colors come from the `:root` tokens in `css/site.css` (`--bg`, `--surface`, `--soft`, `--line`, `--line-strong`, `--text`, `--heading`, `--body`, `--muted`, `--muted-2`, `--accent`, `--accent-ink`); per-item colour is an inline `--ink` mixed with `color-mix()`.
 - [ ] New animation is neutralised in the `prefers-reduced-motion: reduce` blocks (`css/site.css` and `css/home.css`).
 
 ## Cleanup after restructuring

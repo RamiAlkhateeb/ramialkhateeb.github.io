@@ -12,7 +12,6 @@
     --muted: #8D9DAB;
     --muted-2: #9AAAB7;
     --accent: #5EEAD4;
-    --accent-hi: #99F6E4;
     --accent-ink: #04110F;
     --radius: 10px;
     --radius-lg: 16px;
@@ -20,10 +19,7 @@
     --font: Geist, Inter, system-ui, sans-serif;
     --display: Geist, Inter, system-ui, sans-serif;
     --mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
-    --serif: 'Instrument Serif', Georgia, serif;
-    --border-color: var(--line);
-    --card-bg: var(--surface);
-    --text-muted: var(--muted)
+    --serif: 'Instrument Serif', Georgia, serif
 }
 
 html[dir=rtl] {
@@ -546,57 +542,6 @@ html[dir=rtl] .nav-progress {
     max-width: 760px
 }
 
-.page-hero {
-    padding: 70px 0 30px
-}
-
-.page-hero h1 {
-    font-size: clamp(2.3rem, 4.5vw, 3.6rem);
-    letter-spacing: -.04em;
-    line-height: 1.08;
-    margin: 14px 0 0;
-    max-width: 800px
-}
-
-.guides-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-    gap: 24px
-}
-
-.guide-card {
-    min-height: 300px;
-    padding: 28px;
-    border-radius: var(--radius-lg);
-    background-size: cover;
-    background-position: center;
-    color: #fff;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: end;
-    overflow: hidden;
-    box-shadow: var(--shadow)
-}
-
-.guide-card:before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(0deg, rgba(6, 9, 13, 0.94), rgba(6, 9, 13, 0.3))
-}
-
-.guide-card>* {
-    position: relative
-}
-
-.guide-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 14px
-}
-
 .project-chips {
     display: flex;
     flex-wrap: wrap;
@@ -639,10 +584,6 @@ html[dir=rtl] .project-chips li {
 
 .back-link:hover {
     color: var(--accent)
-}
-
-.page-hero .project-actions {
-    margin-top: 20px
 }
 
 .pricing-grid {
@@ -1090,24 +1031,35 @@ html[dir=rtl] .ai-lang-btn {
 }
 
 /* Legal pages (impressum, privacy) */
-.saas-card {
+.legal {
+    padding-block: 60px;
+    text-align: start
+}
+
+.legal-meta {
+    margin: 0 0 30px;
+    color: var(--muted)
+}
+
+.legal-card {
+    margin-bottom: 24px;
     padding: 20px 24px;
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     background: var(--surface)
 }
 
-.saas-card h3 {
+.legal-card h3 {
+    margin: 0 0 10px;
     color: var(--heading)
 }
 
-.saas-card p,
-.saas-card li {
+.legal-card p,
+.legal-card li {
     color: var(--muted)
 }
 
-.saas-card a,
-main > p a {
+.legal-card a {
     color: var(--accent);
     text-decoration: underline
 }

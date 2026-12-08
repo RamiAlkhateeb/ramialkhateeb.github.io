@@ -16,9 +16,8 @@ See `assets/projects/README.md` for details.
 
 Set the contact email and Calendly link in `js/config.js` before publishing.
 
-## Recommendations and languages
+## Languages
 
-- `window.RAMI_RECOMMENDATIONS` in `js/projects.js` holds the LinkedIn recommendations (English only; quotes are not translated), as `{name, role:{en,...}, quote:{en,...}, linkedin}`. The one-page home design has no section for them yet, so nothing shows them.
 - The site is English / German / Arabic. UI strings live in `TEXT.en|de|ar` in `js/site.js` (`node scripts/check-i18n-parity.js` checks all three).
 
 ## Local preview

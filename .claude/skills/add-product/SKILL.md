@@ -24,7 +24,6 @@ Append an object to the `RAMI_PROJECTS` array matching this shape (match the fil
   screenshots: ['assets/projects/my-product/1.webp', 'assets/projects/my-product/2.webp'], // 591×1280 WebP; omit if using video
   video: '',                          // optional: 'assets/projects/my-product/my-product_teaser.mp4' (+ poster:'…/poster.webp')
   tags: ['Gemini AI'],                // 'Gemini AI' renders as the highlighted AI chip
-  arabicFirst: false,                 // optional: adds an "Arabic-first" chip
   ai: {                               // optional: "How the AI helps" block on the detail page
     en: { summary: '…', prompt: 'example request', result: ['line', 'line'] },
     ar: { summary: '…', prompt: '…', result: ['…'] },

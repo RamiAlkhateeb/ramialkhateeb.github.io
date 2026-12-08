@@ -7,5 +7,3 @@ Screenshots go in the project folder as `1.webp`, `2.webp`, `3.webp`, … at 591
 AI screens can be captured without a real key: run the app locally, set `nxt.ai.key` to a placeholder, and have Playwright answer requests to `generativelanguage.googleapis.com` with a sample JSON reply that matches the app's `response_schema`.
 
 A demo or teaser video can be added as `<project-slug>_teaser.mp4` (e.g. `carousel-engine/carousel_engine_teaser.mp4`) and set as `video`; it plays on the detail page.
-
-`assets/images/nxt7-logo.svg` is the NxT7 studio logo (kept for social previews).
