@@ -3,7 +3,7 @@
 // window.renderHome() is called by applyLanguage() on every language switch, so it must stay idempotent.
 (()=>{
 const appsRoot=document.getElementById('app-sections');if(!appsRoot)return;
-const ALIAS={card:'top',impact:'about',stack:'skills',info:'hello',share:'contact',products:'apps'};
+const ALIAS={card:'top',impact:'about',stack:'skills',info:'hello',share:'contact',products:'apps',courses:'app-courses',videos:'more'};
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 // One field from item[language], falling back to item.en, so a half-translated object never shows "undefined".
 const pick=(item,k)=>{const o=(item&&item[language])||{};return o[k]!=null?o[k]:(item&&item.en?item.en[k]:undefined)};
