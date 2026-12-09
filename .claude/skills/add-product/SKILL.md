@@ -32,7 +32,6 @@ Append an object to the `RAMI_PROJECTS` array matching this shape (match the fil
   },
   tryUrl: '',                         // live URL ("Open app" button), or '' to show a "Private tool" chip
   // href: 'https://…',              // optional: the tile opens this external site instead of product.html; such entries are not added to NxT7's `apps` chips
-  sourceUrl: '',                      // optional GitHub link ("View code" button)
   pricing: [],                        // optional: [{name, price, period, features:[...]}]
   en: {
     title: 'My Product',
