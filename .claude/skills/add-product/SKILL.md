@@ -21,7 +21,7 @@ Append an object to the `RAMI_PROJECTS` array matching this shape (match the fil
   },
   purpose: 'plan',                    // the "01 / PLAN" chip: plan, unwind, grow, eat, work or creators (default); a new value needs a `purpose.<value>` TEXT key in en, ar and de
   logo: 'assets/projects/my-product/logo.png',   // family products: copy from Nxt.UI/wwwroot/logos/
-  screenshots: ['assets/projects/my-product/1.webp', 'assets/projects/my-product/2.webp'], // 591×1280 WebP; omit if using video
+  screenshots: ['assets/projects/my-product/1.webp', 'assets/projects/my-product/2.webp'], // 591×1280 WebP (other shape: also set shotSize: [w, h]); omit if using video
   video: '',                          // optional: 'assets/projects/my-product/my-product_teaser.mp4' (+ poster:'…/poster.webp')
   tags: ['Gemini AI'],                // 'Gemini AI' renders as the highlighted AI chip
   arabicFirst: false,                 // optional: adds an "Arabic-first" chip
