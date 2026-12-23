@@ -9,7 +9,7 @@ Static trilingual (English / German / Arabic) portfolio for Senior Software Engi
 Edit `js/projects.js` to add products and live `tryUrl` values. Each product gets its own section on the home page (from its `home` copy: `ink`, `pitch`, `blurb`, `features`). Its detail page, `product.html?slug=<slug>`, is linked from that section's "Case study" button.
 
 - `assets/projects/<slug>/logo.png` — the app icon (the NxT7 apps use the icons from the shared `Nxt.UI` library).
-- `assets/projects/<slug>/1.webp`, `2.webp`, `3.webp` — 591×1280 screenshots: the home section shows the first two, the detail page the first three.
+- `assets/projects/<slug>/1.webp`, `2.webp`, `3.webp` — 591×1280 screenshots (or set `shotSize` on the project for another shape): the home section shows the first two, the detail page the first three.
 - `assets/projects/<slug>/<slug>_teaser.mp4` — optional demo video, shown in a browser-window mock-up on the home page and on the detail page (pair it with a `poster` image).
 
 See `assets/projects/README.md` for details.

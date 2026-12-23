@@ -12,10 +12,10 @@ const check='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke=
 
 function appMedia(p,title){
   if(p.video)return `<div class="win bob"><div class="win-bar" aria-hidden="true"><span></span><span></span><span></span><b>${esc(p.slug)}</b></div><video src="${esc(p.video)}" poster="${esc(p.poster||'')}" muted loop playsinline preload="metadata"${still.matches?' controls':' autoplay'} aria-label="${esc(title)} — ${esc(t('apps.video'))}"></video></div>`;
-  const shots=p.screenshots||[];
-  const back=shots[1]?`<div class="mock-back px" aria-hidden="true"><div><img src="${esc(shots[1])}" alt="" width="591" height="1280" loading="lazy"></div></div>`:'';
-  const screen=shots[0]?`<img src="${esc(shots[0])}" alt="${esc(title)} — ${esc(t('product.screenshot'))}" width="591" height="1280" loading="lazy">`:`<div class="mock-empty"><img src="${esc(p.logo)}" alt="" width="80" height="80" loading="lazy"><span>${esc(title)}</span></div>`;
-  return `${back}<div class="mock bob"><div>${screen}</div></div>`;
+  const shots=p.screenshots||[];const [w,h]=p.shotSize||[591,1280];const size=`width="${w}" height="${h}"`;const shape=`style="--shot:${w}/${h}"`;
+  const back=shots[1]?`<div class="mock-back px" ${shape} aria-hidden="true"><div><img src="${esc(shots[1])}" alt="" ${size} loading="lazy"></div></div>`:'';
+  const screen=shots[0]?`<img src="${esc(shots[0])}" alt="${esc(title)} — ${esc(t('product.screenshot'))}" ${size} loading="lazy">`:`<div class="mock-empty"><img src="${esc(p.logo)}" alt="" width="80" height="80" loading="lazy"><span>${esc(title)}</span></div>`;
+  return `${back}<div class="mock bob" ${shape}><div>${screen}</div></div>`;
 }
 
 function renderApps(){
