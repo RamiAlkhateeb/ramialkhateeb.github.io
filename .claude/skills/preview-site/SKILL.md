@@ -25,7 +25,7 @@ Run it in the background (it doesn't exit on its own).
 Use `mcp__plugin_playwright_playwright__browser_navigate` to `http://localhost:<port>/<page>.html` (not `file://`), then `browser_snapshot` or `browser_take_screenshot` to inspect the result. Useful checks:
 - Resize with `browser_resize` around the site's breakpoints (390px phone, 760/761px, 1239/1240px, 1440px desktop) to confirm responsive layout.
 - Toggle the language switcher (`.lang-switch [data-lang]` buttons) and re-check — this flips `dir` to `rtl` and re-renders all data-driven sections.
-- For products: open `index.html#apps` (dock + one section per app; `#app-<slug>` jumps to one); the detail page is `product.html?slug=<slug>`.
+- For products: open `index.html#apps` (one section per app; `#app-<slug>` jumps to one); the detail page is `product.html?slug=<slug>`.
 - Scroll the home page to confirm the scroll reveals (`.rv`, CSS scroll timelines) and that nothing overflows sideways (`document.documentElement.scrollWidth <= innerWidth`).
 
 ## 3. Clean up
