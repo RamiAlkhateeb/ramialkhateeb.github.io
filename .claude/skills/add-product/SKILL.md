@@ -5,7 +5,7 @@ description: Add a new project/product to the portfolio site (an app section in 
 
 # Add a product
 
-Products are entirely data-driven from `window.RAMI_PROJECTS` in `js/projects.js` — no HTML editing needed. `js/home.js` renders each entry as an icon in the `#app-dock` and a full `section.feature` (id `app-<slug>`) in `#app-sections` on the home page, in array order; `js/site.js` renders the `product.html?slug=` detail page (no longer linked from home).
+Products are entirely data-driven from `window.RAMI_PROJECTS` in `js/projects.js` — no HTML editing needed. `js/home.js` renders each entry as a full `section.feature` (id `app-<slug>`) in `#app-sections` on the home page, in array order; `js/site.js` renders the `product.html?slug=` detail page (linked from the section's "Case study" button).
 
 ## 1. Add the entry to `js/projects.js`
 
@@ -56,4 +56,4 @@ See `assets/projects/README.md` for the full media convention.
 
 ## 3. Verify
 
-Only if the user explicitly asks to see the result, use the `preview-site` skill to serve the site locally and check: the product appears in the dock and as its own section under `index.html#apps` (jump straight to it with `#app-<slug>`) in en, ar and de, and its detail page at `product.html?slug=<slug>` renders correctly (screenshots/video show, pricing section appears only if `pricing` was set). Otherwise just report the change as done — this project's convention is not to verify proactively.
+Only if the user explicitly asks to see the result, use the `preview-site` skill to serve the site locally and check: the product appears as its own section under `index.html#apps` (jump straight to it with `#app-<slug>`) in en, ar and de, and its detail page at `product.html?slug=<slug>` renders correctly (screenshots/video show, pricing section appears only if `pricing` was set). Otherwise just report the change as done — this project's convention is not to verify proactively.

@@ -4,7 +4,7 @@ Project-specific things a generic reviewer would miss. Apply this in addition to
 
 ## Home page structure
 - [ ] `index.html` is one scrolling page. Section ids (`#top`, `#hello`, `#about`, `#experience`, `#skills`, `#apps`, `#guides`, `#more`, `#contact`) are link targets from the header, the hero pills and old deep links (`ALIAS` in `js/home.js`) — renaming one means updating all three.
-- [ ] Data-driven parts (dock, app sections, jobs, guides) are rendered by `js/home.js` from `window.RAMI_PROJECTS` / `RAMI_EXPERIENCE` / `RAMI_GUIDES`; don't hard-code them in HTML.
+- [ ] Data-driven parts (app sections, jobs, recommendations, guides) are rendered by `js/home.js` from `window.RAMI_PROJECTS` / `RAMI_EXPERIENCE` / `RAMI_RECOMMENDATIONS` / `RAMI_GUIDES`; don't hard-code them in HTML.
 - [ ] No horizontal overflow (`scrollWidth <= innerWidth`) in en, de and ar at 320px, 390×844, 768px, 1024px, 1240px and 1440×900. Long German words need `overflow-wrap`/`hyphens`; the hero pills are absolutely placed by `--x/--y` at ≥1240px, so longer pill text can push them past the edge.
 - [ ] Text never below 11px, touch targets ≥ 44px where space allows, contrast ≥ 4.5:1 (muted text is `--muted`/`--muted-2` on `--bg`/`--surface`; text on mint uses `--accent-ink`).
 - [ ] Internal links point at `index.html#apps` / `#about` etc., never at `about.html`/`products.html`/`nxt7.html` (redirect stubs). `product.html` stays a real page (`?slug=`).

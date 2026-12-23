@@ -1,4 +1,4 @@
-// Home page (index.html only): renders the app dock and app sections from RAMI_PROJECTS, the job list from RAMI_EXPERIENCE
+// Home page (index.html only): renders the app sections from RAMI_PROJECTS, the job list from RAMI_EXPERIENCE, recommendations from RAMI_RECOMMENDATIONS
 // and the guide sections from RAMI_GUIDES; runs the Germany clock; maps the old work-card deep links to sections.
 // window.renderHome() is called by applyLanguage() on every language switch, so it must stay idempotent.
 (()=>{
@@ -20,12 +20,11 @@ function appMedia(p,title){
 
 function renderApps(){
   const list=window.RAMI_PROJECTS||[];
-  const dock=document.getElementById('app-dock');
-  if(dock)dock.innerHTML=list.map(p=>{const title=localized(p).title||p.en.title;return `<a href="#app-${esc(p.slug)}" aria-label="${esc(title)}"><img src="${esc(p.logo)}" alt="" width="60" height="60"><span class="tip" aria-hidden="true">${esc(title)}</span></a>`}).join('');
   appsRoot.innerHTML=list.map((p,i)=>{
     const h=p.home||{};const title=localized(p).title||p.en.title;const blurb=pick(h,'blurb')||localized(p).short||'';const feats=pick(h,'features')||[];
     const open=p.tryUrl?`<a class="btn btn-ink" href="${esc(p.tryUrl)}" target="_blank" rel="noopener">${esc(t('project.open'))}</a>`:`<span class="status-chip mono">${esc(t('apps.private'))}</span>`;
-    return `<section id="app-${esc(p.slug)}" class="panel feature${i%2?' is-flip':''}" style="--ink:${esc(h.ink||'#5EEAD4')}" aria-labelledby="app-${esc(p.slug)}-t"><span class="wm" aria-hidden="true">${num(i)}</span><div class="feature-row"><div class="feature-copy rv"><div class="feature-head"><img class="feature-icon bob" src="${esc(p.logo)}" alt="" width="72" height="72" loading="lazy"><span class="ink-chip mono">${num(i)} / ${esc(t('purpose.'+(p.purpose||'creators')))}</span></div><h3 class="feature-name" id="app-${esc(p.slug)}-t">${esc(title)}</h3><p class="feature-pitch">${esc(pick(h,'pitch')||'')}</p><p class="feature-text">${esc(blurb)}</p><ul class="ticks">${feats.map(f=>`<li><span class="tick">${check}</span>${esc(f)}</li>`).join('')}</ul><div class="feature-actions">${open}</div></div><div class="feature-media rv${p.video?' is-wide':''}"><div class="glow" aria-hidden="true"></div>${appMedia(p,title)}</div></div></section>`}).join('');
+    const study=`<a class="btn btn-outline" href="product.html?slug=${encodeURIComponent(p.slug)}">${esc(t('product.caseStudy'))}</a>`;
+    return `<section id="app-${esc(p.slug)}" class="panel feature${i%2?' is-flip':''}" style="--ink:${esc(h.ink||'#5EEAD4')}" aria-labelledby="app-${esc(p.slug)}-t"><span class="wm" aria-hidden="true">${num(i)}</span><div class="feature-row"><div class="feature-copy rv"><div class="feature-head"><img class="feature-icon bob" src="${esc(p.logo)}" alt="" width="72" height="72" loading="lazy"><span class="ink-chip mono">${num(i)} / ${esc(t('purpose.'+(p.purpose||'creators')))}</span></div><h3 class="feature-name" id="app-${esc(p.slug)}-t">${esc(title)}</h3><p class="feature-pitch">${esc(pick(h,'pitch')||'')}</p><p class="feature-text">${esc(blurb)}</p><ul class="ticks">${feats.map(f=>`<li><span class="tick">${check}</span>${esc(f)}</li>`).join('')}</ul><div class="feature-actions">${open}${study}</div></div><div class="feature-media rv${p.video?' is-wide':''}"><div class="glow" aria-hidden="true"></div>${appMedia(p,title)}</div></div></section>`}).join('');
 }
 
 function renderJobs(){
@@ -39,6 +38,27 @@ function renderGuides(){
     const meta=pick(g,'meta')||[];const chapters=pick(g,'chapters')||[];
     const actions=g.pdf?`<a class="btn btn-ink" href="${esc(g.pdf)}" download>${esc(t('guides.pdf'))}</a><a class="btn btn-outline" href="guides.html">${esc(t('guides.all'))}</a>`:`<span class="status-chip mono">${esc(t('project.comingSoon'))}</span>`;
     return `<section id="${esc(g.id)}" class="panel feature guide${i%2?'':' is-flip'}" style="--ink:${esc(g.ink)}" aria-labelledby="${esc(g.id)}-t"><span class="wm" aria-hidden="true">G${i+1}</span><div class="feature-row"><div class="feature-copy rv"><div class="feature-head"><span class="ink-chip mono">G${i+1} / ${esc(pick(g,'tag'))}</span>${meta.map(m=>`<span class="meta-chip mono">${esc(m)}</span>`).join('')}</div><h3 class="feature-name guide-title" id="${esc(g.id)}-t" lang="ar" dir="rtl">${esc(g.title)}</h3><p class="feature-pitch">${esc(pick(g,'sub'))}</p><p class="feature-text">${esc(pick(g,'text'))}</p><ol class="ticks">${chapters.map((c,k)=>`<li><span class="tick mono">${num(k)}</span>${esc(c)}</li>`).join('')}</ol><div class="feature-actions">${actions}</div></div><div class="feature-media book-wrap rv"><div class="glow" aria-hidden="true"></div><div class="bob"><div class="book" aria-hidden="true"><div class="cover"><svg class="cover-art" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width=".5"><rect x="22" y="22" width="56" height="56"/><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="14"/><circle cx="50" cy="50" r="44"/></g></svg><div class="cover-pad"><span class="cover-series">${esc(g.series)}</span><div class="cover-title" lang="ar" dir="rtl"><b>${esc(g.title)}</b><span>${esc(g.coverSub)}</span></div><div class="cover-foot"><span class="cover-series">${esc(g.pdf?meta[0]||'':t('project.comingSoon'))}</span><span lang="ar">رامي الخطيب</span></div></div></div></div></div></div></div></section>`}).join('');
+}
+
+// Recommendations strip under the job list; quotes are clamped with a "Read more" toggle.
+function renderReco(){
+  const box=document.getElementById('reco'),grid=document.getElementById('reco-grid');if(!box||!grid)return;
+  const list=window.RAMI_RECOMMENDATIONS||[];box.hidden=!list.length;
+  grid.innerHTML=list.map((r,i)=>{const q=r.quote[language];const quote=q||r.quote.en;const role=(r.role&&(r.role[language]||r.role.en))||'';const fallback=q?'':(language==='en'?'':' lang="en" dir="ltr"');
+    return `<figure class="reco-card hl"><blockquote id="reco-q${i}"${fallback}>${esc(quote)}</blockquote><button type="button" class="reco-more mono" aria-expanded="false" aria-controls="reco-q${i}">${esc(t('reco.more'))}</button><figcaption><b>${esc(r.name)}</b><span${r.role&&r.role[language]?'':fallback}>${esc(role)}</span>${r.linkedin?`<a href="${esc(r.linkedin)}" target="_blank" rel="noopener">${esc(t('reco.linkedin'))}</a>`:''}</figcaption></figure>`}).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.reco-more');if(!b)return;const card=b.closest('.reco-card');const open=card.classList.toggle('is-open');b.setAttribute('aria-expanded',String(open));b.textContent=t(open?'reco.less':'reco.more')});
+
+// Reem Kufi and Aref Ruqaa only decorate a few Arabic words outside Arabic mode (watermark, signature, route, book covers),
+// so load just those characters; the full fonts load once someone switches to Arabic.
+const AR_FONTS='https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Aref+Ruqaa:wght@700&display=swap';
+let arFull=false,arSubset='';
+function loadArabicFonts(){
+  const add=href=>{const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l)};
+  if(language==='ar'){if(!arFull){arFull=true;add(AR_FONTS)}return}
+  if(arFull)return;
+  const chars=[...new Set([...document.querySelectorAll('.hero-wm,.sign-ar,.stop-ar,.cover-title b')].map(e=>e.textContent).join('').replace(/\s/g,''))].sort().join('');
+  if(chars&&chars!==arSubset){arSubset=chars;add(AR_FONTS+'&text='+encodeURIComponent(chars))}
 }
 
 // Germany clock: local time in Europe/Berlin and what Rami is probably doing.
@@ -63,5 +83,5 @@ addEventListener('hashchange',applyHash);
 // Runs after site.js's DOMContentLoaded handler (which renders the sections), so app-* and guide-* targets exist by now.
 document.addEventListener('DOMContentLoaded',()=>{if(location.hash)requestAnimationFrame(applyHash)});
 
-window.renderHome=()=>{renderApps();renderJobs();renderGuides();tick()};
+window.renderHome=()=>{renderApps();renderJobs();renderReco();renderGuides();loadArabicFonts();tick()};
 })();
