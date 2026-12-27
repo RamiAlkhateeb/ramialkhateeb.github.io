@@ -5,7 +5,7 @@ description: Add a new project/product to the portfolio site (a colour block in 
 
 # Add a product
 
-Products are entirely data-driven from `window.RAMI_PROJECTS` in `js/projects.js` — no HTML editing needed. `js/home.js` renders each entry that has a `home` object as a colour block (id `app-<slug>`) in `#apps` on the home page, in array order; `js/site.js` renders the `product.html?slug=` detail page, which the home page does not link to. The home page shows three blocks side by side: with another number, adjust the columns of `.apps` in `css/home.css`.
+Products are entirely data-driven from `window.RAMI_PROJECTS` in `js/projects.js` — no HTML editing needed. `js/home.js` renders each entry that has a `home` object as a colour block (id `app-<slug>`) in `#apps` on the home page, in array order; `js/site.js` renders the `product.html?slug=` detail page, which the home page does not link to. The home page shows four blocks side by side: with another number, adjust the columns of `.apps` in `css/home.css`.
 
 ## 1. Add the entry to `js/projects.js`
 
