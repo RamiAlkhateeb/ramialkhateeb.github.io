@@ -2,15 +2,15 @@
 
 Static trilingual (English / German / Arabic) portfolio for Senior Software Engineer, Technical Lead, and Software Architect opportunities.
 
-`index.html` is the whole portfolio as one scrolling page: hero, a short letter with a live Germany clock, stats, experience, skills, a section per app, the Arabic guides, "beyond code" links and a contact footer. See `CLAUDE.md` for its sections, deep links and the secondary pages (`product.html`, guides, legal).
+`index.html` is the whole portfolio on one short page: name and portrait, experience by country, a colour block per app, the Arabic guides and a contact footer. See `CLAUDE.md` for its sections, deep links and the secondary pages (`product.html`, guides, legal).
 
 ## Update project media
 
-Edit `js/projects.js` to add products and live `tryUrl` values. Each product gets its own section on the home page (from its `home` copy: `ink`, `pitch`, `blurb`, `features`). Its detail page, `product.html?slug=<slug>`, is linked from that section's "Case study" button.
+Edit `js/projects.js` to add products and live `tryUrl` values. Each product with a `home` object gets its own colour block on the home page (`field` = colour, `shot` = screenshot per language, `pitch` = one line of text). `product.html?slug=<slug>` shows its details; the home page does not link to it.
 
-- `assets/projects/<slug>/logo.png` — the app icon (the NxT7 apps use the icons from the shared `Nxt.UI` library).
-- `assets/projects/<slug>/1.webp`, `2.webp`, `3.webp` — 591×1280 screenshots (or set `shotSize` on the project for another shape): the home section shows the first two, the detail page the first three.
-- `assets/projects/<slug>/<slug>_teaser.mp4` — optional demo video, shown in a browser-window mock-up on the home page and on the detail page (pair it with a `poster` image).
+- `assets/projects/<slug>/home-en.webp`, `home-ar.webp`, `home-de.webp` — home page screenshots, one per language the app supports (English is the fallback).
+- `assets/projects/<slug>/1.webp`, `2.webp`, `3.webp` — screenshots for the detail page, 591×1280 (or set `shotSize` on the project for another shape).
+- `assets/projects/<slug>/<slug>_teaser.mp4` — optional demo video, shown on the detail page instead of the screenshots.
 
 See `assets/projects/README.md` for details.
 
@@ -18,7 +18,8 @@ Set the contact email and Calendly link in `js/config.js` before publishing.
 
 ## Recommendations and languages
 
-- `window.RAMI_RECOMMENDATIONS` in `js/projects.js` holds the LinkedIn recommendations (English only; quotes are not translated), as `{name, role:{en,...}, quote:{en,...}, linkedin}`. The one-page home design has no section for them yet, so nothing shows them.
+- `window.RAMI_RECOMMENDATIONS` in `js/projects.js` holds the LinkedIn recommendations (English only; quotes are not translated), as `{name, line, role:{en,...}, quote:{en,...}, linkedin}`. The home page shows the first one that has a `line`: one sentence copied word for word from its quote.
+- `window.RAMI_EXPERIENCE` holds the jobs, grouped by country.
 - The site is English / German / Arabic. UI strings live in `TEXT.en|de|ar` in `js/site.js` (`node scripts/check-i18n-parity.js` checks all three).
 
 ## Local preview

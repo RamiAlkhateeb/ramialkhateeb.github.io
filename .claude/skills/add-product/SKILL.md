@@ -1,11 +1,11 @@
 ---
 name: add-product
-description: Add a new project/product to the portfolio site (an app section in the home page's #apps list + product.html detail page). Use when the user asks to add, create, or list a new product/project/side-project on the site.
+description: Add a new project/product to the portfolio site (a colour block in the home page's #apps section + product.html detail page). Use when the user asks to add, create, or list a new product/project/side-project on the site.
 ---
 
 # Add a product
 
-Products are entirely data-driven from `window.RAMI_PROJECTS` in `js/projects.js` — no HTML editing needed. `js/home.js` renders each entry as a full `section.feature` (id `app-<slug>`) in `#app-sections` on the home page, in array order; `js/site.js` renders the `product.html?slug=` detail page (linked from the section's "Case study" button).
+Products are entirely data-driven from `window.RAMI_PROJECTS` in `js/projects.js` — no HTML editing needed. `js/home.js` renders each entry that has a `home` object as a colour block (id `app-<slug>`) in `#apps` on the home page, in array order; `js/site.js` renders the `product.html?slug=` detail page, which the home page does not link to. The home page shows three blocks side by side: with another number, adjust the columns of `.apps` in `css/home.css`.
 
 ## 1. Add the entry to `js/projects.js`
 
@@ -14,46 +14,47 @@ Append an object to the `RAMI_PROJECTS` array matching this shape (match the fil
 ```js
 {
   slug: 'my-product',                 // used in URLs, the #app-<slug> anchor and the asset folder name
-  home: {                             // the home-page section (required for it to look right)
-    ink: '#2DD4BF',                   // accent colour: tints the section, chip, number and buttons
-    en: { pitch: 'Short promise.', blurb: 'One or two sentences.', features: ['Feature one', 'Feature two', 'Feature three'] },
-    ar: { … }, de: { … }              // optional; missing fields fall back to en one by one
+  home: {                             // the home-page block; leave it out to show the product only on product.html
+    field: '#0A5A51',                 // background colour, dark enough for white text (4.5:1); also behind the screenshots on the detail page
+    shot: { en: 'assets/projects/my-product/home-en.webp', ar: '…', de: '…' }, // screenshot per language; missing ones fall back to en
+    lift: '-23%',                     // optional: moves a tall screenshot up inside the phone
+    en: { pitch: 'One short sentence.' }, ar: { pitch: '…' }, de: { pitch: '…' }
   },
-  purpose: 'plan',                    // the "01 / PLAN" chip: plan, unwind, grow, eat, work or creators (default); a new value needs a `purpose.<value>` TEXT key in en, ar and de
-  logo: 'assets/projects/my-product/logo.png',   // family products: copy from Nxt.UI/wwwroot/logos/
-  screenshots: ['assets/projects/my-product/1.webp', 'assets/projects/my-product/2.webp'], // 591×1280 WebP (other shape: also set shotSize: [w, h]); omit if using video
-  video: '',                          // optional: 'assets/projects/my-product/my-product_teaser.mp4' (+ poster:'…/poster.webp')
-  tags: ['Gemini AI'],                // 'Gemini AI' renders as the highlighted AI chip
-  arabicFirst: false,                 // optional: adds an "Arabic-first" chip
-  ai: {                               // optional: "How the AI helps" block on the detail page
+  screenshots: ['assets/projects/my-product/1.webp', 'assets/projects/my-product/2.webp'], // detail page, first three; 591×1280 WebP
+  shotSize: [750, 1294],              // optional: size of the images (home and detail page) when it is not 591×1280
+  video: '',                          // optional: 'assets/projects/my-product/my-product_teaser.mp4', shown instead of the screenshots
+  tags: ['Gemini AI'],                // short plain list on the detail page
+  ai: {                               // optional: "How the AI helps" row on the detail page; it says users bring their own Gemini key, so leave it out if they don't
     en: { summary: '…', prompt: 'example request', result: ['line', 'line'] },
     ar: { summary: '…', prompt: '…', result: ['…'] },
     de: { summary: '…', prompt: '…', result: ['…'] }
   },
-  tryUrl: '',                         // live URL ("Open app" button), or '' to show a "Private tool" chip
-  // href: 'https://…',              // optional: the tile opens this external site instead of product.html; such entries are not added to NxT7's `apps` chips
+  tryUrl: '',                         // live URL ("Open the app"), or '' to show "Coming soon"
   pricing: [],                        // optional: [{name, price, period, features:[...]}]
   en: {
     title: 'My Product',
-    short: 'One-sentence description shown on cards.',
-    // optional narrative fields shown on the product.html detail page if present:
-    problem: '', outcome: ''           // only problem and outcome are shown on the detail page
+    short: 'One-sentence description for the detail page.',
+    // optional, one row each on the detail page:
+    problem: '', decisions: '', architecture: '', constraints: '', outcome: '', learning: ''
   },
-  // ar / de: { ...every en field you want shown... }  // optional; localized() swaps the WHOLE object, so a partial `ar`/`de` hides the missing sections
+  // ar / de: { ...every en field you want translated... }  // optional; localized() swaps the WHOLE object, so always include title and short
+  journey: ['Step: what happened.']   // optional, English only
 }
 ```
 
-Required: `slug`, `logo`, `en.title`/`en.short`, and `home.ink` + `home.en.pitch/blurb/features` (the home section has no other copy). The home section shows `screenshots[0]` in a phone mock-up with `screenshots[1]` tilted behind it; with no screenshots it shows the logo and name in the phone; with a `video` it shows a browser window playing it. Everything else is optional and simply won't render its section if absent.
+Required: `slug`, `en.title`/`en.short`, and for the home page `home.field`, `home.shot.en` and `home.en.pitch`. Everything else is optional and simply won't render if absent.
 
 ## 2. Add assets
 
 Create `assets/projects/<slug>/` containing:
-- `logo.png` (512px, rounded tile with transparent corners; `.svg`/`.webp` also work) — shown on the product card.
-- `1.webp`, `2.webp`, … — 591×1280 phone screenshots in English. The home section uses the first two; the detail page hero shows the first three in phone frames.
-- `<slug>_teaser.mp4` — optional demo video shown on the detail page.
+- `home-en.webp` (and `home-ar.webp`, `home-de.webp` if the app has those languages) — 750×1294 screenshots for the home page.
+- `1.webp`, `2.webp`, … — phone screenshots for the detail page.
+- `<slug>_teaser.mp4` — optional demo video for the detail page.
+
+Add `product.html?slug=<slug>` to `sitemap.xml`.
 
 See `assets/projects/README.md` for the full media convention.
 
 ## 3. Verify
 
-Only if the user explicitly asks to see the result, use the `preview-site` skill to serve the site locally and check: the product appears as its own section under `index.html#apps` (jump straight to it with `#app-<slug>`) in en, ar and de, and its detail page at `product.html?slug=<slug>` renders correctly (screenshots/video show, pricing section appears only if `pricing` was set). Otherwise just report the change as done — this project's convention is not to verify proactively.
+Only if the user explicitly asks to see the result, use the `preview-site` skill to serve the site locally and check: the product appears as its own colour block under `index.html#apps` (jump straight to it with `#app-<slug>`) in en, ar and de, and its detail page at `product.html?slug=<slug>` renders correctly (screenshots/video show, the pricing row appears only if `pricing` was set). Otherwise just report the change as done — this project's convention is not to verify proactively.
